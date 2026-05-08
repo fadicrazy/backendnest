@@ -106,7 +106,7 @@ export default function BookingPage() {
                 <label className="block text-sm font-medium mb-1 text-foreground/80">Pick-up Date</label>
                 <DatePicker
                   selected={startDate}
-                  onChange={(date) => setStartDate(date)}
+                  onChange={(date: Date | null) => setStartDate(date)}
                   selectsStart
                   startDate={startDate}
                   endDate={endDate}
@@ -119,7 +119,7 @@ export default function BookingPage() {
                 <label className="block text-sm font-medium mb-1 text-foreground/80">Return Date</label>
                 <DatePicker
                   selected={endDate}
-                  onChange={(date) => setEndDate(date)}
+                  onChange={(date: Date | null) => setEndDate(date)}
                   selectsEnd
                   startDate={startDate}
                   endDate={endDate}
