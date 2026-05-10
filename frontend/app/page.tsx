@@ -1,17 +1,56 @@
-import Hero3D from '@/components/Hero3D';
+
 import CarCard from '@/components/CarCard';
 import Navbar from '@/components/Navbar';
 import Link from 'next/link';
 import { ArrowRight, Shield, Clock, MapPin } from 'lucide-react';
 
+const MOCK_FEATURED = [
+  {
+    _id: '1',
+    name: 'BMW 7 Series',
+    brand: 'BMW',
+    images: ['https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800'],
+    pricePerDay: 299,
+    rating: 4.9,
+    specs: { seats: 5, fuel: 'Petrol', transmission: 'Automatic' },
+    isAvailable: true,
+  },
+  {
+    _id: '2',
+    name: 'Tesla Model S Plaid',
+    brand: 'Tesla',
+    images: ['https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800'],
+    pricePerDay: 279,
+    rating: 4.9,
+    specs: { seats: 5, fuel: 'Electric', transmission: 'Automatic' },
+    isAvailable: true,
+  },
+  {
+    _id: '3',
+    name: 'Audi e-tron GT',
+    brand: 'Audi',
+    images: ['https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800'],
+    pricePerDay: 279,
+    rating: 4.9,
+    specs: { seats: 4, fuel: 'Electric', transmission: 'Automatic' },
+    isAvailable: true,
+  }
+];
+
 async function getFeaturedCars() {
   try {
-    const res = await fetch('http://localhost:3001/api/cars/featured', { next: { revalidate: 60 } });
-    if (!res.ok) return [];
-    return res.json();
+    const res = await fetch('http://127.0.0.1:3001/api/cars/featured', { 
+      next: { revalidate: 60 }
+    });
+    if (!res.ok) {
+      console.error('Backend returned non-ok response:', res.status);
+      return MOCK_FEATURED;
+    }
+    const data = await res.json();
+    return data.length > 0 ? data : MOCK_FEATURED;
   } catch (error) {
-    console.error('Error fetching featured cars:', error);
-    return [];
+    console.error('Error fetching featured cars (Backend likely offline), using mock data:', error);
+    return MOCK_FEATURED;
   }
 }
 

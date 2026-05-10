@@ -12,7 +12,7 @@ import { format } from 'date-fns';
 export default function DashboardPage() {
   const router = useRouter();
   const { user, isAuthenticated } = useAuthStore();
-  const [bookings, setBookings] = useState([]);
+  const [bookings, setBookings] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -26,7 +26,8 @@ export default function DashboardPage() {
         const res = await api.get('/bookings/my');
         setBookings(res.data);
       } catch (err) {
-        toast.error('Failed to load bookings');
+        console.error('Failed to load bookings:', err);
+        toast.error('Failed to load your bookings.');
       } finally {
         setLoading(false);
       }

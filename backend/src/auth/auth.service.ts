@@ -37,26 +37,19 @@ export class AuthService {
     // Hash password
     const hashedPassword = await bcrypt.hash(dto.password, 12);
 
-    // Generate OTP
-    const otp = this.generateOTP();
-    const otpExpiry = new Date(Date.now() + 5 * 60 * 1000); // 5 minutes
-
-    // Create user (unverified)
+    // Create user (verified immediately)
     const user = await this.usersService.create({
       name: dto.name,
       email: dto.email,
       password: hashedPassword,
-      otp,
-      otpExpiry,
-      isVerified: false,
+      otp: null as any,
+      otpExpiry: null as any,
+      isVerified: true,
     });
-
-    // Send OTP email
-    await this.mailService.sendOTP(dto.email, otp, dto.name);
 
     return {
       success: true,
-      message: 'Account created! Check your email (or console in dev mode) for OTP.',
+      message: 'Account created successfully! You can now log in.',
       email: user.email,
     };
   }

@@ -5,9 +5,10 @@ import Navbar from '@/components/Navbar';
 import CarCard from '@/components/CarCard';
 import { Search, Filter, SlidersHorizontal } from 'lucide-react';
 import api from '@/services/api';
+import toast from 'react-hot-toast';
 
 export default function CarsPage() {
-  const [cars, setCars] = useState([]);
+  const [cars, setCars] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [meta, setMeta] = useState({ categories: [], brands: [] });
   
@@ -34,6 +35,39 @@ export default function CarsPage() {
     }
   };
 
+  const MOCK_CARS = [
+    {
+      _id: '1',
+      name: 'BMW 7 Series',
+      brand: 'BMW',
+      images: ['https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800'],
+      pricePerDay: 299,
+      rating: 4.9,
+      specs: { seats: 5, fuel: 'Petrol', transmission: 'Automatic' },
+      isAvailable: true,
+    },
+    {
+      _id: '2',
+      name: 'Tesla Model S',
+      brand: 'Tesla',
+      images: ['https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800'],
+      pricePerDay: 249,
+      rating: 4.8,
+      specs: { seats: 5, fuel: 'Electric', transmission: 'Automatic' },
+      isAvailable: true,
+    },
+    {
+      _id: '3',
+      name: 'Audi e-tron GT',
+      brand: 'Audi',
+      images: ['https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800'],
+      pricePerDay: 279,
+      rating: 4.9,
+      specs: { seats: 4, fuel: 'Electric', transmission: 'Automatic' },
+      isAvailable: true,
+    }
+  ];
+
   const fetchCars = async () => {
     setLoading(true);
     try {
@@ -46,7 +80,8 @@ export default function CarsPage() {
       const res = await api.get(`/cars?${params.toString()}`);
       setCars(res.data.cars);
     } catch (err) {
-      console.error(err);
+      console.error('Failed to fetch cars:', err);
+      toast.error('Unable to connect to the fleet service.');
     } finally {
       setLoading(false);
     }
@@ -157,6 +192,14 @@ export default function CarsPage() {
             </button>
           </div>
         )}
+        
+        {/* Error State for API Failure */}
+        {!loading && cars.length === 0 && (
+          <div className="mt-8 text-center p-6 glass rounded-2xl border border-red-500/20 bg-red-500/5">
+            <p className="text-red-400 font-medium">Unable to connect to the fleet service. Please ensure the backend server is running.</p>
+          </div>
+        )}
+
 
       </div>
     </main>

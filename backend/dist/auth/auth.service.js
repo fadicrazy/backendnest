@@ -69,20 +69,17 @@ let AuthService = class AuthService {
             throw new common_1.ConflictException('Email already registered');
         }
         const hashedPassword = await bcrypt.hash(dto.password, 12);
-        const otp = this.generateOTP();
-        const otpExpiry = new Date(Date.now() + 5 * 60 * 1000);
         const user = await this.usersService.create({
             name: dto.name,
             email: dto.email,
             password: hashedPassword,
-            otp,
-            otpExpiry,
-            isVerified: false,
+            otp: null,
+            otpExpiry: null,
+            isVerified: true,
         });
-        await this.mailService.sendOTP(dto.email, otp, dto.name);
         return {
             success: true,
-            message: 'Account created! Check your email (or console in dev mode) for OTP.',
+            message: 'Account created successfully! You can now log in.',
             email: user.email,
         };
     }

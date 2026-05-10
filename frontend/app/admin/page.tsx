@@ -13,7 +13,7 @@ export default function AdminDashboardPage() {
   const router = useRouter();
   const { user, isAuthenticated } = useAuthStore();
   const [stats, setStats] = useState<any>(null);
-  const [bookings, setBookings] = useState([]);
+  const [bookings, setBookings] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
